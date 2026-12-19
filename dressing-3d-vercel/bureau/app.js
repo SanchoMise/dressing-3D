@@ -8,6 +8,7 @@
   // ---------- hypothèses, à corriger une fois mesurées ----------
   var PLATINE_H = 1;   // épaisseur de la platine de la base
   var BANC_H = 3;      // épaisseur de la planche du banc
+  var CAPOT_P = 26, CAPOT_E = 1; // capot de la base : profondeur et épaisseur (photo)
   var TOUR_BAS = 12;   // dessous de la tour, au-dessus du robot (lu sur photo)
 
   var CAISSON_PAINTS = [['MDF brut', '#c8a77c'], ['Blanc cassé', '#ece8e0'], ['Vert sauge', '#9fb59f'], ['Bleu nuit', '#2f3e57'], ['Prune', '#6b3a58']];
@@ -64,7 +65,7 @@
   var mCaisson = mat('#ece8e0'), mTop = mat('#c9a273'), mUnit = mat('#9db8a6'), mPlinth = mat('#f4f1ec');
   var mWall = mat('#dfe3e6'), mCeil = mat('#f1f3f4'), mFloor = mat('#ffffff');
   var mDock = mat('#f2f2f0'), mGold = mat('#c8a46a'), mRobot = mat('#2d3238'), mTurret = mat('#4a5159');
-  var mHinge = mat('#8a8f94'), mHandle = mat('#8a6a45'), mOutlet = mat('#333333');
+  var mHinge = mat('#8a8f94'), mHandle = mat('#8a6a45'), mOutlet = mat('#333333'), mTank = mat('#b9c6cf');
   var edgeMat = new THREE.LineBasicMaterial({ color: 0x222a31, transparent: true, opacity: 0.4 });
   var edgeLines = [];
 
@@ -175,7 +176,7 @@
     box(128.2, 130, 0, 76, 1, 50.5, mCaisson),
     box(128.2, 130, 10, 76, 0, 1, mCaisson)
   ]);
-  part('bb', 'Caisson', 'Traverse arrière', '404 × 80', mCaisson, { off: [0, 22, 0] }, [box(87.8, 128.2, 68, 76, 0, 1.8, mCaisson)]);
+  // pas de traverse arrière : le capot ouvert de la base passe à cet endroit
   // juste derrière la porte fermée (z de 48,7 à 50,5)
   part('fb', 'Caisson', 'Traverse avant', '404 × 60', mCaisson, { off: [0, 22, 0] }, [box(87.8, 128.2, 70, 76, 46.9, 48.7, mCaisson)]);
   var doorPivot = new THREE.Group();
@@ -186,6 +187,11 @@
   // plan de travail
   var top = new THREE.Shape();
   top.moveTo(0, 0);
+  // découpe de la trappe, ouverte jusqu'au mur pour laisser monter le capot de la base
+  top.lineTo(89, 0);
+  top.lineTo(89, 34);
+  top.lineTo(127, 34);
+  top.lineTo(127, 0);
   top.lineTo(131, 0);
   top.lineTo(131, 31.5);
   top.lineTo(161, 31.5);
@@ -195,29 +201,29 @@
   top.lineTo(21, 80);
   top.lineTo(0, 80);
   top.lineTo(0, 0);
-  var cut = new THREE.Path();
-  cut.moveTo(89, 4);
-  cut.lineTo(127, 4);
-  cut.lineTo(127, 34);
-  cut.lineTo(89, 34);
-  cut.lineTo(89, 4);
-  top.holes.push(cut);
   part('top', 'Plan de travail', 'Plan de travail', '30 mm, sans ressaut, bureau fini à 790 mm', mTop, { off: [0, 45, 0] }, [slab(top, 3, 79, mTop)]);
   var hatchPivot = new THREE.Group();
-  hatchPivot.position.set(89, 79, 4);
-  var piano = mesh(new THREE.CylinderGeometry(0.5, 0.5, 38, 10), mHinge, false);
-  piano.rotation.z = Math.PI / 2;
-  piano.position.set(19, 0, 0);
-  hatchPivot.add(box(0.2, 37.8, -3, 0, 0, 30, mTop), piano);
-  part('hatch', 'Plan de travail', 'Trappe', '380 × 300, charnière piano au fond', mTop, { off: [0, 45, 0] }, [hatchPivot]);
+  hatchPivot.position.set(89, 79, 0);
+  var piano = mesh(new THREE.CylinderGeometry(0.5, 0.5, 33.6, 10), mHinge, false);
+  piano.rotation.x = Math.PI / 2;
+  piano.position.set(0, 0, 17);
+  hatchPivot.add(box(0.2, 37.8, -3, 0, 0.2, 33.8, mTop), piano);
+  part('hatch', 'Plan de travail', 'Trappe', '380 × 340 jusqu\'au mur, charnière piano à gauche, se rabat à plat sur le bureau', mTop, { off: [0, 45, 0] }, [hatchPivot]);
 
   // base et robot
   part('dock', 'Base et robot', 'Base Dreame', 'Tour 340 × 260 × 591, plate-forme 340 × 457, contre la plinthe', mDock, { off: [0, 0, -6] }, [
     box(91, 125, 0, PLATINE_H, 1, 46.7, mDock),
     box(91, 125, PLATINE_H, TOUR_BAS, 1, 9.7, mDock),
-    box(91, 125, TOUR_BAS, 59.1, 1, 27, mDock),
-    box(95, 121, 18, 50, 26.8, 27.1, mGold, true)
+    box(91, 125, TOUR_BAS, 59.1 - CAPOT_E, 1, 27, mDock),
+    box(95, 121, 18, 50, 26.8, 27.1, mGold, true),
+    // dessus des deux réservoirs, sous le capot
+    box(93, 107.5, 58, 58.4, 6, 25, mRobot),
+    box(108.5, 123, 58, 58.4, 6, 25, mTank)
   ]);
+  var lidPivot = new THREE.Group();
+  lidPivot.position.set(91, 59.1 - CAPOT_E, 1);
+  lidPivot.add(box(0, 34, 0, CAPOT_E, 0, CAPOT_P, mDock));
+  part('lid', 'Base et robot', 'Capot de la base', 'Pivote tout au fond, monte à environ 84 cm une fois ouvert (estimé sur photo)', mDock, { off: [0, 0, -6] }, [lidPivot]);
   // 104 mm hors tout, tourelle comprise : corps 84 + tourelle 20
   var robot = new THREE.Group();
   var body = mesh(new THREE.CylinderGeometry(17.5, 17.5, 8.4, 48), mRobot, false);
@@ -300,13 +306,19 @@
   // cur suit tgt en douceur ; apply place les pièces dans la scène
   var motions = {
     door: { cur: 0, tgt: 0, open: 155, unit: '°', inputs: ['door'], apply: function (v) { doorPivot.rotation.y = -v * Math.PI / 180; } },
-    hatch: { cur: 0, tgt: 0, open: 90, unit: '°', inputs: ['hatch'], apply: function (v) { hatchPivot.rotation.x = -v * Math.PI / 180; } },
+    hatch: { cur: 0, tgt: 0, open: 180, unit: '°', inputs: ['hatch'], apply: function (v) { hatchPivot.rotation.z = v * Math.PI / 180; },
+      // la trappe attend que le capot soit redescendu
+      blocked: function () { return motions.hatch.tgt < motions.hatch.cur && motions.lid.cur > 30; } },
+    lid: { cur: 0, tgt: 0, open: 90, unit: '°', inputs: ['lid'], apply: function (v) { lidPivot.rotation.x = -v * Math.PI / 180; },
+      // le capot attend que la trappe soit dégagée
+      blocked: function () { return motions.lid.tgt > motions.lid.cur && motions.hatch.cur < HATCH_CLEAR; } },
     explode: {
       cur: 0, tgt: 0, unit: ' %', inputs: ['explode', 'explode-mobile'], apply: function (v) {
         order.forEach(function (g) { var o = g.userData.off; g.position.set(o[0] * v / 100, o[1] * v / 100, o[2] * v / 100); });
       }
     }
   };
+  var HATCH_CLEAR = 150; // au-delà, l'épaisseur de la trappe ne gêne plus le capot
   var motionKeys = Object.keys(motions);
   function setPressed(act, on) {
     each('[data-act="' + act + '"]', function (b) {
@@ -319,6 +331,8 @@
     m.tgt = v;
     m.inputs.forEach(function (id) { $(id).value = v; $(id + '-out').textContent = Math.round(v) + m.unit; });
     if (m.open) setPressed(k, v > 0);
+    if (k === 'lid' && v > 0 && motions.hatch.tgt < HATCH_CLEAR) setMotion('hatch', 180);
+    if (k === 'hatch' && v < HATCH_CLEAR && motions.lid.tgt > 0) setMotion('lid', 0);
     invalidate();
   }
   motionKeys.forEach(function (k) {
@@ -433,7 +447,7 @@
     if (moved > 6) return;
     var g = hit(ev.clientX, ev.clientY);
     showCard(g);
-    if (g && (g === parts.door || g === parts.hatch || g === parts.robot)) act(g.userData.id);
+    if (g && (g === parts.door || g === parts.hatch || g === parts.lid || g === parts.robot)) act(g.userData.id);
   });
 
   // ---------- taille et qualité ----------
@@ -478,7 +492,7 @@
     last = now;
     motionKeys.forEach(function (k) {
       var m = motions[k];
-      if (m.cur === m.tgt) return;
+      if (m.cur === m.tgt || (m.blocked && m.blocked())) return;
       m.cur += (m.tgt - m.cur) * (reduce ? 1 : 1 - Math.exp(-dt * 7));
       if (Math.abs(m.tgt - m.cur) < 0.05) m.cur = m.tgt;
       m.apply(m.cur);

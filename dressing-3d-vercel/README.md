@@ -57,7 +57,10 @@ Site statique : aucune étape de build.
   visibilité, pas quand la caméra tourne.
 - **Qualité adaptative** : en Auto, la définition passe de 1,5 à 1 si
   l'affichage reste sous 25 images/s pendant 12 images.
-- **Hypothèses** : platine de la base (1 cm), planche du banc (3 cm) et dessous
+- **Écart avec le plan v5** : le capot de la base pivote tout au fond et monte
+  plus haut que le bureau. La trappe passe donc à 380 × 340 (découpe jusqu'au
+  mur), charnière à gauche, ouverture à 180°, et la traverse arrière disparaît.
+- **Hypothèses** : capot de la base (26 × 1 cm, ouverture 90°, lu sur photo), platine de la base (1 cm), planche du banc (3 cm) et dessous
   de la tour (12 cm) sont des constantes en tête de `bureau/app.js`. Le boîtier
   fibre n'est pas modélisé, sa hauteur étant inconnue.
 

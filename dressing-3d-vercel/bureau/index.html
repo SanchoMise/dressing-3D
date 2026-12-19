@@ -22,7 +22,7 @@
 <div class="app">
   <main class="stage" id="stage">
     <canvas id="view" aria-label="Maquette 3D du bureau, à faire tourner avec la souris ou au doigt"></canvas>
-    <div class="hint">Glisser : tourner &middot; molette ou pincer : zoom &middot; clic droit : déplacer &middot; survol : détail &middot; clic sur la porte, la trappe ou le robot : l'actionner</div>
+    <div class="hint">Glisser : tourner &middot; molette ou pincer : zoom &middot; clic droit : déplacer &middot; survol : détail &middot; clic sur porte, trappe, capot ou robot : l'actionner</div>
     <div class="mobile-bar" id="mobile-bar">
       <button class="action-toggle" data-act="door" type="button" aria-pressed="false">Porte</button>
       <button class="action-toggle" data-act="hatch" type="button" aria-pressed="false">Trappe</button>
@@ -52,6 +52,7 @@
       <div class="actions">
         <button class="primary" id="btn-door" type="button" data-act="door" data-off="Ouvrir la porte" data-on="Fermer la porte" aria-pressed="false">Ouvrir la porte</button>
         <button class="primary" id="btn-hatch" type="button" data-act="hatch" data-off="Ouvrir la trappe" data-on="Fermer la trappe" aria-pressed="false">Ouvrir la trappe</button>
+        <button class="primary" id="btn-lid" type="button" data-act="lid" data-off="Ouvrir le capot de la base" data-on="Fermer le capot de la base" aria-pressed="false">Ouvrir le capot de la base</button>
         <button class="primary" id="btn-robot" type="button" data-act="robot" data-off="Envoyer le robot" data-on="Rappeler le robot" aria-pressed="false">Envoyer le robot</button>
       </div>
       <div class="slider">
@@ -60,7 +61,11 @@
       </div>
       <div class="slider">
         <label for="hatch"><span>Trappe</span><output id="hatch-out">0°</output></label>
-        <input type="range" id="hatch" min="0" max="90" value="0">
+        <input type="range" id="hatch" min="0" max="180" value="0">
+      </div>
+      <div class="slider">
+        <label for="lid"><span>Capot de la base</span><output id="lid-out">0°</output></label>
+        <input type="range" id="lid" min="0" max="90" value="0">
       </div>
       <div class="slider">
         <label for="explode"><span>Vue éclatée</span><output id="explode-out">0 %</output></label>
@@ -106,7 +111,7 @@
       </div>
     </section>
 
-    <p class="note">Modèle construit d'après le plan v5. Le profil de la base (tour 260 &times; 591, robot sous le débord) est lu sur photo : à vérifier sur la vraie base. La platine (1 cm) et la planche du banc (3 cm) sont estimées. Le boîtier fibre n'est pas représenté.</p>
+    <p class="note">Modèle construit d'après le plan v5, sauf la trappe : charnière à gauche et découpe jusqu'au mur, pour que le capot de la base puisse s'ouvrir. Les cotes du capot sont estimées sur photo. Le profil de la base (tour 260 &times; 591, robot sous le débord) est lu sur photo : à vérifier sur la vraie base. La platine (1 cm) et la planche du banc (3 cm) sont estimées. Le boîtier fibre n'est pas représenté.</p>
   </aside>
 </div>
 
