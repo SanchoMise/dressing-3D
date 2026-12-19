@@ -1,26 +1,38 @@
-# Habillage dressing 3D
+# Maquettes 3D : dressing et bureau
+
+Deux pages reliées par des onglets : `/` (dressing) et `/bureau`.
+
+## Dressing
 
 Vue 3D interactive de l'habillage d'un dressing IKEA PAX (2 caissons de 75 cm,
 4 portes battantes jusqu'au plafond, cadres d'alcôve en arche, poignées en
 bois massif). Modèle construit d'après `Dressing_portes_plans_et_debit.pdf`
 (à la racine du dépôt) — c'est la référence pour toute cote.
 
+## Bureau (`/bureau`)
+
+Bureau en renfoncement, avec un caisson qui cache la base d'un robot Dreame L40s
+Pro Ultra. La référence pour les cotes est `Plan bureau caisson robot v5.pdf`.
+
 Site statique : aucune étape de build.
 
-- Test local : `npx serve .` (ou ouvrir `index.html`)
+- Test local : `npx serve .` (les onglets et la page bureau utilisent des
+  chemins absolus : ils ne marchent pas en ouvrant le fichier directement)
 - Vercel : `vercel` dans ce dossier, ou import du dépôt avec le preset
   « Other » (dossier racine = ce dossier, pas de commande de build).
 
 ## Fichiers
 
-- `index.html` — structure de la page (scène 3D + panneau de réglages)
-- `style.css` — mise en page et thème clair/sombre
-- `app.js` — scène three.js, interactions, cinématique des portes
+- `index.html`, `app.js` — page du dressing (structure, scène three.js,
+  cinématique des portes)
+- `bureau/index.html`, `bureau/app.js` — page du bureau
+- `style.css` — mise en page, onglets et thème clair/sombre, communs aux deux
 - `vendor/` — three.js r128 et OrbitControls (licence MIT), cache HTTP long
   (1 an, immutable) via `vercel.json`
-- `vercel.json` — `cleanUrls` + en-têtes de cache
+- `vercel.json` — en-têtes de cache. Ne pas y remettre `cleanUrls` : il casse la
+  racine du site, et `/bureau` n'en a pas besoin (`bureau/index.html`)
 
-## Points notables du modèle
+## Points notables du dressing
 
 - **Rendu à la demande** : la scène ne se redessine que si quelque chose
   bouge (caméra, animation, survol). `requestAnimationFrame` est coupé quand
@@ -38,6 +50,16 @@ Site statique : aucune étape de build.
   une porte dans la scène l'ouvre/la ferme individuellement.
 - **Mobile** : sous 860px, le panneau de réglages est masqué par défaut et
   s'ouvre via le bouton « Réglages » flottant au-dessus de la scène.
+
+## Points notables du bureau
+
+- **Ombres** : la carte n'est recalculée que si une pièce bouge ou change de
+  visibilité, pas quand la caméra tourne.
+- **Qualité adaptative** : en Auto, la définition passe de 1,5 à 1 si
+  l'affichage reste sous 25 images/s pendant 12 images.
+- **Hypothèses** : platine de la base (1 cm), planche du banc (3 cm) et dessous
+  de la tour (12 cm) sont des constantes en tête de `bureau/app.js`. Le boîtier
+  fibre n'est pas modélisé, sa hauteur étant inconnue.
 
 ## Ce qui reste ouvert
 

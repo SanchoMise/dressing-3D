@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>html,body{margin:0}</style>
+<title>Bureau + caisson robot 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- chemins absolus : la page est servie à /bureau comme à /bureau/ -->
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="tabs" aria-label="Maquettes">
+  <a href="/">Dressing</a>
+  <a href="/bureau" aria-current="page">Bureau</a>
+</nav>
+
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="view" aria-label="Maquette 3D du bureau, à faire tourner avec la souris ou au doigt"></canvas>
+    <div class="hint">Glisser : tourner &middot; molette ou pincer : zoom &middot; clic droit : déplacer &middot; survol : détail &middot; clic sur la porte, la trappe ou le robot : l'actionner</div>
+    <div class="mobile-bar" id="mobile-bar">
+      <button class="action-toggle" data-act="door" type="button" aria-pressed="false">Porte</button>
+      <button class="action-toggle" data-act="hatch" type="button" aria-pressed="false">Trappe</button>
+      <button class="action-toggle" data-act="robot" type="button" aria-pressed="false">Robot</button>
+      <button class="settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="panel">Réglages</button>
+      <div class="mobile-explode">
+        <label for="explode-mobile"><span>Vue éclatée</span><output id="explode-mobile-out">0 %</output></label>
+        <input type="range" id="explode-mobile" min="0" max="100" value="0">
+      </div>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <p>Chargement de la scène 3D…</p>
+    </div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <header>
+      <h1>Bureau + caisson robot</h1>
+      <p class="sub">Base Dreame L40s Pro Ultra cachée sous le plan de travail, dans le renfoncement.</p>
+      <p class="size">Caisson 44 &times; 50,5 &times; 76 cm &middot; bureau fini à 79 cm</p>
+    </header>
+
+    <section class="group">
+      <h2>Mouvement</h2>
+      <div class="actions">
+        <button class="primary" id="btn-door" type="button" data-act="door" data-off="Ouvrir la porte" data-on="Fermer la porte" aria-pressed="false">Ouvrir la porte</button>
+        <button class="primary" id="btn-hatch" type="button" data-act="hatch" data-off="Ouvrir la trappe" data-on="Fermer la trappe" aria-pressed="false">Ouvrir la trappe</button>
+        <button class="primary" id="btn-robot" type="button" data-act="robot" data-off="Envoyer le robot" data-on="Rappeler le robot" aria-pressed="false">Envoyer le robot</button>
+      </div>
+      <div class="slider">
+        <label for="door"><span>Porte</span><output id="door-out">0°</output></label>
+        <input type="range" id="door" min="0" max="155" value="0">
+      </div>
+      <div class="slider">
+        <label for="hatch"><span>Trappe</span><output id="hatch-out">0°</output></label>
+        <input type="range" id="hatch" min="0" max="90" value="0">
+      </div>
+      <div class="slider">
+        <label for="explode"><span>Vue éclatée</span><output id="explode-out">0 %</output></label>
+        <input type="range" id="explode" min="0" max="100" value="0">
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Vues</h2>
+      <div class="views">
+        <button data-view="face">Face</button>
+        <button data-view="iso">3/4</button>
+        <button data-view="side">Côté</button>
+        <button data-view="top">Dessus</button>
+      </div>
+    </section>
+
+    <div class="groups" id="groups"></div>
+
+    <section class="group">
+      <h2>Finition du caisson</h2>
+      <div class="swatches" id="sw-caisson"></div>
+      <span class="paintname" id="name-caisson"></span>
+    </section>
+
+    <section class="group">
+      <h2>Finition du plan de travail</h2>
+      <div class="swatches" id="sw-top"></div>
+      <span class="paintname" id="name-top"></span>
+    </section>
+
+    <section class="group">
+      <h2>Affichage</h2>
+      <label class="row"><input type="checkbox" id="edges" checked><span class="lbl">Traits de contour</span></label>
+    </section>
+
+    <section class="group">
+      <h2>Qualité</h2>
+      <div class="chips" id="quality-chips">
+        <button class="chip" data-quality="bas" aria-pressed="false">Bas</button>
+        <button class="chip" data-quality="auto" aria-pressed="true">Auto</button>
+        <button class="chip" data-quality="haut" aria-pressed="false">Haut</button>
+      </div>
+    </section>
+
+    <p class="note">Modèle construit d'après le plan v5. Le profil de la base (tour 260 &times; 591, robot sous le débord) est lu sur photo : à vérifier sur la vraie base. La platine (1 cm) et la planche du banc (3 cm) sont estimées. Le boîtier fibre n'est pas représenté.</p>
+  </aside>
+</div>
+
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/bureau/app.js"></script>
+
+</body>
+</html>
