@@ -8,7 +8,9 @@
   // ---------- hypothèses, à corriger une fois mesurées ----------
   var PLATINE_H = 1;   // épaisseur de la platine de la base
   var BANC_H = 3;      // épaisseur de la planche du banc
-  var CAPOT_P = 26, CAPOT_E = 1; // capot de la base : profondeur et épaisseur (photo)
+  var CAPOT_E = 0.4;   // capot de la base : épaisseur mesurée ; ouvert, il ne dépasse pas derrière la tour
+  var RETOUR = 31.5;   // profondeur du retour de mur à droite, à remesurer : la trappe s'aligne dessus
+  var TRAPPE_G = 87, TRAPPE_D = 129; // bords de la trappe : 8 mm d'appui sur chaque flanc
   var TOUR_BAS = 12;   // dessous de la tour, au-dessus du robot (lu sur photo)
 
   var CAISSON_PAINTS = [['MDF brut', '#c8a77c'], ['Blanc cassé', '#ece8e0'], ['Vert sauge', '#9fb59f'], ['Bleu nuit', '#2f3e57'], ['Prune', '#6b3a58']];
@@ -180,21 +182,17 @@
   // juste derrière la porte fermée (z de 48,7 à 50,5)
   part('fb', 'Caisson', 'Traverse avant', '404 × 60', mCaisson, { off: [0, 22, 0] }, [box(87.8, 128.2, 70, 76, 46.9, 48.7, mCaisson)]);
   var doorPivot = new THREE.Group();
-  doorPivot.position.set(88, 0, 50.5);
-  doorPivot.add(box(0, 40, 14, 75.7, -1.8, 0, mCaisson), box(35, 36.5, 38, 56, 0, 2.2, mHandle));
-  part('door', 'Caisson', 'Porte', '400 × 617, charnières à gauche, ouverture ≥ 155°', mCaisson, { off: [0, 0, 34] }, [doorPivot]);
+  doorPivot.position.set(128, 0, 50.5);
+  doorPivot.add(box(-40, 0, 14, 75.7, -1.8, 0, mCaisson), box(-36.5, -35, 38, 56, 0, 2.2, mHandle));
+  part('door', 'Caisson', 'Porte', '400 × 617, charnières à droite, ouverture ≥ 155°', mCaisson, { off: [0, 0, 34] }, [doorPivot]);
 
   // plan de travail
   var top = new THREE.Shape();
   top.moveTo(0, 0);
-  // découpe de la trappe, ouverte jusqu'au mur pour laisser monter le capot de la base
-  top.lineTo(89, 0);
-  top.lineTo(89, 34);
-  top.lineTo(127, 34);
-  top.lineTo(127, 0);
-  top.lineTo(131, 0);
-  top.lineTo(131, 31.5);
-  top.lineTo(161, 31.5);
+  // deux traits de scie : un depuis le mur du fond, un dans l'alignement du retour de mur
+  top.lineTo(TRAPPE_G, 0);
+  top.lineTo(TRAPPE_G, RETOUR);
+  top.lineTo(161, RETOUR);
   top.lineTo(161, 39.7);
   top.quadraticCurveTo(161, 43.7, 157.1, 45.8);
   top.lineTo(42.4, 76.5);
@@ -202,13 +200,17 @@
   top.lineTo(0, 80);
   top.lineTo(0, 0);
   part('top', 'Plan de travail', 'Plan de travail', '30 mm, sans ressaut, bureau fini à 790 mm', mTop, { off: [0, 45, 0] }, [slab(top, 3, 79, mTop)]);
+  // bande fixe vissée sur le flanc droit : elle porte la charnière et couvre les 10 mm laissés par la plinthe
+  part('strip', 'Plan de travail', 'Bande fixe', '20 × 315 × 30, vissée sur le flanc droit, couvre le jour de 10 mm le long du mur', mTop, { off: [0, 45, 0] }, [
+    box(TRAPPE_D, 131, 76, 79, 0, RETOUR, mTop)
+  ]);
   var hatchPivot = new THREE.Group();
-  hatchPivot.position.set(89, 79, 0);
-  var piano = mesh(new THREE.CylinderGeometry(0.5, 0.5, 33.6, 10), mHinge, false);
+  hatchPivot.position.set(TRAPPE_D, 79, 0);
+  var piano = mesh(new THREE.CylinderGeometry(0.3, 0.3, 31, 10), mHinge, false);
   piano.rotation.x = Math.PI / 2;
-  piano.position.set(0, 0, 17);
-  hatchPivot.add(box(0.2, 37.8, -3, 0, 0.2, 33.8, mTop), piano);
-  part('hatch', 'Plan de travail', 'Trappe', '380 × 340 jusqu\'au mur, charnière piano à gauche, se rabat à plat sur le bureau', mTop, { off: [0, 45, 0] }, [hatchPivot]);
+  piano.position.set(0, 0, RETOUR / 2);
+  hatchPivot.add(box(TRAPPE_G - TRAPPE_D + 0.2, -0.1, -3, 0, 0.2, RETOUR - 0.2, mTop), piano);
+  part('hatch', 'Plan de travail', 'Trappe', '420 × 315 jeux compris, charnière piano à droite, se relève contre le retour de mur', mTop, { off: [0, 45, 0] }, [hatchPivot]);
 
   // base et robot
   part('dock', 'Base et robot', 'Base Dreame', 'Tour 340 × 260 × 591, plate-forme 340 × 457, contre la plinthe', mDock, { off: [0, 0, -6] }, [
@@ -221,9 +223,9 @@
     box(108.5, 123, 58, 58.4, 6, 25, mTank)
   ]);
   var lidPivot = new THREE.Group();
-  lidPivot.position.set(91, 59.1 - CAPOT_E, 1);
-  lidPivot.add(box(0, 34, 0, CAPOT_E, 0, CAPOT_P, mDock));
-  part('lid', 'Base et robot', 'Capot de la base', 'Pivote tout au fond, monte à environ 84 cm une fois ouvert (estimé sur photo)', mDock, { off: [0, 0, -6] }, [lidPivot]);
+  lidPivot.position.set(91, 59.1 - CAPOT_E, 1 + CAPOT_E);
+  lidPivot.add(box(0, 34, 0, CAPOT_E, 0, 26 - CAPOT_E, mDock));
+  part('lid', 'Base et robot', 'Capot de la base', '4 mm d\'épaisseur, pivote tout au fond sans dépasser derrière, monte à environ 84 cm une fois ouvert (estimé sur photo)', mDock, { off: [0, 0, -6] }, [lidPivot]);
   // 104 mm hors tout, tourelle comprise : corps 84 + tourelle 20
   var robot = new THREE.Group();
   var body = mesh(new THREE.CylinderGeometry(17.5, 17.5, 8.4, 48), mRobot, false);
@@ -305,8 +307,8 @@
   // ---------- mouvements ----------
   // cur suit tgt en douceur ; apply place les pièces dans la scène
   var motions = {
-    door: { cur: 0, tgt: 0, open: 155, unit: '°', inputs: ['door'], apply: function (v) { doorPivot.rotation.y = -v * Math.PI / 180; } },
-    hatch: { cur: 0, tgt: 0, open: 180, unit: '°', inputs: ['hatch'], apply: function (v) { hatchPivot.rotation.z = v * Math.PI / 180; },
+    door: { cur: 0, tgt: 0, open: 155, unit: '°', inputs: ['door'], apply: function (v) { doorPivot.rotation.y = v * Math.PI / 180; } },
+    hatch: { cur: 0, tgt: 0, open: 92, unit: '°', inputs: ['hatch'], apply: function (v) { hatchPivot.rotation.z = -v * Math.PI / 180; },
       // la trappe attend que le capot soit redescendu
       blocked: function () { return motions.hatch.tgt < motions.hatch.cur && motions.lid.cur > 30; } },
     lid: { cur: 0, tgt: 0, open: 90, unit: '°', inputs: ['lid'], apply: function (v) { lidPivot.rotation.x = -v * Math.PI / 180; },
@@ -318,7 +320,7 @@
       }
     }
   };
-  var HATCH_CLEAR = 150; // au-delà, l'épaisseur de la trappe ne gêne plus le capot
+  var HATCH_CLEAR = 86; // au-delà, la trappe relevée ne gêne plus le capot
   var motionKeys = Object.keys(motions);
   function setPressed(act, on) {
     each('[data-act="' + act + '"]', function (b) {
@@ -331,7 +333,7 @@
     m.tgt = v;
     m.inputs.forEach(function (id) { $(id).value = v; $(id + '-out').textContent = Math.round(v) + m.unit; });
     if (m.open) setPressed(k, v > 0);
-    if (k === 'lid' && v > 0 && motions.hatch.tgt < HATCH_CLEAR) setMotion('hatch', 180);
+    if (k === 'lid' && v > 0 && motions.hatch.tgt < HATCH_CLEAR) setMotion('hatch', motions.hatch.open);
     if (k === 'hatch' && v < HATCH_CLEAR && motions.lid.tgt > 0) setMotion('lid', 0);
     invalidate();
   }

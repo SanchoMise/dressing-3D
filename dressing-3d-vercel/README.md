@@ -58,10 +58,14 @@ Site statique : aucune étape de build.
 - **Qualité adaptative** : en Auto, la définition passe de 1,5 à 1 si
   l'affichage reste sous 25 images/s pendant 12 images.
 - **Écart avec le plan v5** : le capot de la base pivote tout au fond et monte
-  plus haut que le bureau. La trappe passe donc à 380 × 340 (découpe jusqu'au
-  mur), charnière à gauche, ouverture à 180°, et la traverse arrière disparaît.
-- **Hypothèses** : capot de la base (26 × 1 cm, ouverture 90°, lu sur photo), platine de la base (1 cm), planche du banc (3 cm) et dessous
-  de la tour (12 cm) sont des constantes en tête de `bureau/app.js`. Le boîtier
+  plus haut que le bureau. La trappe (420 × 315) est donc découpée jusqu'au mur
+  et alignée sur le retour de mur ; la traverse arrière disparaît. Porte et
+  trappe s'ouvrent à droite. La charnière de la trappe est portée par une bande
+  fixe de 20 mm vissée sur le flanc droit, qui couvre le jour de 10 mm dû à la
+  plinthe. Relevée à 92°, la trappe ne tient pas seule : prévoir un compas.
+- **Hypothèses** : retour de mur (31,5 cm), platine de la base (1 cm), planche
+  du banc (3 cm) et dessous de la tour (12 cm), à corriger en tête de
+  `bureau/app.js`. La hauteur du capot ouvert est estimée sur photo. Le boîtier
   fibre n'est pas modélisé, sa hauteur étant inconnue.
 
 ## Ce qui reste ouvert
