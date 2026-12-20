@@ -1,6 +1,6 @@
-# Maquettes 3D : dressing et bureau
+# Maquettes 3D : dressing, bureau et WC
 
-Deux pages reliées par des onglets : `/` (dressing) et `/bureau`.
+Trois pages reliées par des onglets : `/` (dressing), `/bureau` et `/wc`.
 
 ## Dressing
 
@@ -22,12 +22,20 @@ Site statique : aucune étape de build.
 - Vercel : `vercel` dans ce dossier, ou import du dépôt avec le preset
   « Other » (dossier racine = ce dossier, pas de commande de build).
 
+## WC (`/wc`)
+
+Meuble suspendu au-dessus du coffrage des toilettes, jusqu'au plafond
+(85,5 × 30 × 99 cm, dessous à 1,51 m), découpé autour de l'angle arrondi du
+fond à gauche et du tuyau qui passe devant. Plan : `Plan Meuble WC.pdf`, à
+l'échelle 1:1 (UserUnit 10 : 1 pt = 3,5278 mm), cotes lues dans ses tracés.
+
 ## Fichiers
 
 - `index.html`, `app.js` — page du dressing (structure, scène three.js,
   cinématique des portes)
 - `bureau/index.html`, `bureau/app.js` — page du bureau
-- `style.css` — mise en page, onglets et thème clair/sombre, communs aux deux
+- `wc/index.html`, `wc/app.js` — page du meuble WC
+- `style.css` — mise en page, onglets et thème clair/sombre, communs aux trois pages
 - `vendor/` — three.js r128 et OrbitControls (licence MIT), cache HTTP long
   (1 an, immutable) via `vercel.json`
 - `vercel.json` — en-têtes de cache. Ne pas y remettre `cleanUrls` : il casse la
@@ -70,9 +78,12 @@ Site statique : aucune étape de build.
   `bureau/app.js`. La hauteur du capot ouvert est estimée sur photo. Le boîtier
   fibre n'est pas modélisé, sa hauteur étant inconnue.
 
+- **Fixation du caisson** : aucune vis par le dessus du plan de travail. La
+  traverse avant est posée à plat et vissée vers le haut ; un tasseau par flanc,
+  hors de la zone de la trappe, complète.
 - **Meubles verts** : les deux meubles bas sont à 5 cm du mur du fond et
   s'arrêtent avant la prise, cachée dans le meuble fermé (15 cm plats +
-  arrondi R20). Le meuble du dessus n'a pas bougé, il est à cheval.
+  arrondi R20, qui rejoint le mur au-dessus de la plinthe, comme la planche du banc). Le meuble du dessus n'a pas bougé, il est à cheval.
 
 ## Ce qui reste ouvert
 

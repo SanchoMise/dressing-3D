@@ -180,14 +180,20 @@
   shell.lineTo(21 - UNIT_E, CACHE_Z + UNIT_E);
   shell.lineTo(1, CACHE_Z + UNIT_E);
   shell.lineTo(1, CACHE_Z);
-  part('corner', 'Meubles existants', 'Meuble cache-prise', 'Sur mesure, fermé : partie plate 15 cm + arrondi R20, H38, la prise est à l\'intérieur', mUnit, { off: [35, 0, 0] }, [slab(shell, 38, 38, mUnit)]);
+  part('corner', 'Meubles existants', 'Meuble cache-prise', 'Sur mesure, fermé : partie plate 15 cm + arrondi R20 qui rejoint le mur au-dessus de la plinthe, H38, la prise est à l\'intérieur', mUnit, { off: [35, 0, 0] }, [
+    slab(shell, 38, 38, mUnit),
+    // retour de 1 cm contre le mur, entaillé de 10 cm en pied pour la plinthe
+    box(0, 1, 10, 38, 160 - UNIT_E, 160, mUnit)
+  ]);
   var bench = new THREE.Shape();
-  bench.moveTo(1, 80);
+  // la planche va jusqu'au mur : elle passe au-dessus de la plinthe
+  bench.moveTo(0, 80);
   bench.lineTo(21, 80);
   bench.lineTo(21, 140);
   bench.absarc(1, 140, 20, 0, Math.PI / 2, false);
-  bench.lineTo(1, 80);
-  part('bench', 'Meubles existants', 'Planche du banc', 'Sur le meuble 2 et le meuble cache-prise (épaisseur 3 cm, estimée)', mTop, { off: [0, 25, 0] }, [slab(bench, BANC_H, 38 + BANC_H, mTop)]);
+  bench.lineTo(0, 160);
+  bench.lineTo(0, 80);
+  part('bench', 'Meubles existants', 'Planche du banc', '800 × 210, sur le meuble 2 et le meuble cache-prise, jusqu\'au mur au-dessus de la plinthe (épaisseur 3 cm, estimée)', mTop, { off: [0, 25, 0] }, [slab(bench, BANC_H, 38 + BANC_H, mTop)]);
 
   // caisson : MDF 18 mm, sans fond, flancs entaillés de 100 × 10 mm à l'arrière pour la plinthe
   part('flL', 'Caisson', 'Flanc gauche', '760 × 505, MDF 18, réservation plinthe 100 × 10', mCaisson, { off: [-28, 0, 0] }, [
@@ -199,8 +205,13 @@
     box(128.2, 130, 10, 76, 0, 1, mCaisson)
   ]);
   // pas de traverse arrière : le capot ouvert de la base passe à cet endroit
-  // juste derrière la porte fermée (z de 48,7 à 50,5)
-  part('fb', 'Caisson', 'Traverse avant', '404 × 60', mCaisson, { off: [0, 22, 0] }, [box(87.8, 128.2, 70, 76, 46.9, 48.7, mCaisson)]);
+  // fixation au plan par le dessous uniquement : traverse avant posée à plat, juste derrière la porte
+  // fermée (z de 48,7 à 50,5), et un tasseau par flanc, hors de la zone de la trappe
+  part('fb', 'Caisson', 'Traverse avant', '404 × 60, posée à plat : 3 vis vers le haut dans le plan de travail', mCaisson, { off: [0, 22, 0] }, [box(87.8, 128.2, 74.2, 76, 42.7, 48.7, mCaisson)]);
+  part('cleats', 'Caisson', 'Tasseaux de fixation', '20 × 20 × 112, collés et vissés dans les flancs : 2 vis vers le haut chacun', mCaisson, { off: [0, 22, 0] }, [
+    box(87.8, 89.8, 74, 76, 31.5, 42.7, mCaisson),
+    box(126.2, 128.2, 74, 76, 31.5, 42.7, mCaisson)
+  ]);
   var doorPivot = new THREE.Group();
   doorPivot.position.set(128, 0, 50.5);
   doorPivot.add(box(-40, 0, 14, 75.7, -1.8, 0, mCaisson), box(-36.5, -35, 38, 56, 0, 2.2, mHandle));

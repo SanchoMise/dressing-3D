@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<style>html,body{margin:0}</style>
+<title>Meuble WC 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- chemins absolus : la page est servie à /wc comme à /wc/ -->
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="tabs" aria-label="Maquettes">
+  <a href="/">Dressing</a>
+  <a href="/bureau">Bureau</a>
+  <a href="/wc" aria-current="page">WC</a>
+</nav>
+
+<div class="app">
+  <main class="stage" id="stage">
+    <canvas id="view" aria-label="Maquette 3D du meuble des toilettes, à faire tourner avec la souris ou au doigt"></canvas>
+    <div class="hint">Glisser : tourner &middot; molette ou pincer : zoom &middot; clic droit : déplacer &middot; survol : détail &middot; clic sur une porte : l'ouvrir ou la fermer</div>
+    <div class="mobile-bar" id="mobile-bar">
+      <button class="action-toggle" data-act="doors" type="button" aria-pressed="false">Portes</button>
+      <button class="settings-toggle" id="settings-toggle" type="button" aria-expanded="false" aria-controls="panel">Réglages</button>
+      <div class="mobile-explode">
+        <label for="explode-mobile"><span>Vue éclatée</span><output id="explode-mobile-out">0 %</output></label>
+        <input type="range" id="explode-mobile" min="0" max="100" value="0">
+      </div>
+    </div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="loading" id="loading" role="status" aria-live="polite">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <p>Chargement de la scène 3D…</p>
+    </div>
+  </main>
+
+  <aside class="panel" id="panel">
+    <header>
+      <h1>Meuble des toilettes</h1>
+      <p class="sub">Meuble suspendu au-dessus du coffrage des toilettes, jusqu'au plafond, avec une découpe autour de l'angle arrondi et du tuyau.</p>
+      <p class="size">85,5 &times; 30 &times; 99 cm &middot; dessous à 151 cm du sol</p>
+    </header>
+
+    <section class="group">
+      <h2>Mouvement</h2>
+      <div class="actions">
+        <button class="primary" type="button" data-act="doors" data-off="Ouvrir les portes" data-on="Fermer les portes" aria-pressed="false">Ouvrir les portes</button>
+      </div>
+      <div class="slider">
+        <label for="doors"><span>Portes</span><output id="doors-out">0°</output></label>
+        <input type="range" id="doors" min="0" max="90" value="0">
+      </div>
+      <div class="slider">
+        <label for="explode"><span>Vue éclatée</span><output id="explode-out">0 %</output></label>
+        <input type="range" id="explode" min="0" max="100" value="0">
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Vues</h2>
+      <div class="views">
+        <button data-view="face">Face</button>
+        <button data-view="iso">3/4</button>
+        <button data-view="under">Dessous</button>
+        <button data-view="top">Dessus</button>
+      </div>
+    </section>
+
+    <div class="groups" id="groups"></div>
+
+    <section class="group">
+      <h2>Finition du meuble</h2>
+      <div class="swatches" id="sw-meuble"></div>
+      <span class="paintname" id="name-meuble"></span>
+    </section>
+
+    <section class="group">
+      <h2>Affichage</h2>
+      <label class="row"><input type="checkbox" id="edges" checked><span class="lbl">Traits de contour</span></label>
+    </section>
+
+    <section class="group">
+      <h2>Qualité</h2>
+      <div class="chips" id="quality-chips">
+        <button class="chip" data-quality="bas" aria-pressed="false">Bas</button>
+        <button class="chip" data-quality="auto" aria-pressed="true">Auto</button>
+        <button class="chip" data-quality="haut" aria-pressed="false">Haut</button>
+      </div>
+    </section>
+
+    <p class="note">Cotes lues sur « Plan Meuble WC.pdf » (échelle 1:1). Le dessus du coffrage (121 cm) se déduit de la hauteur du plafond. Hypothèses : panneaux de 18 mm, portes en applique de 18 mm comprises dans les 30 cm, sans fond (le meuble est contre le mur), portes à pousser sans poignées. La porte gauche est tenue par un montant de 10,7 cm contre le mur gauche, devant le tuyau. Le dessus et le dessous font toute la largeur, découpés autour de l'angle arrondi et percés pour le tuyau. La profondeur de l'alcôve, la cuvette et la déco sont là pour le décor.</p>
+  </aside>
+</div>
+
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/wc/app.js"></script>
+
+</body>
+</html>
