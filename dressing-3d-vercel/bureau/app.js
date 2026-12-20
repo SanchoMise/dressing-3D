@@ -226,8 +226,9 @@
   top.lineTo(161, RETOUR);
   top.lineTo(161, 39.7);
   top.quadraticCurveTo(161, 43.7, 157.1, 45.8);
-  top.lineTo(42.4, 76.5);
-  top.lineTo(21, 80);
+  // la diagonale rejoint le bord avant par un arrondi tangent R 60 (au lieu d'un petit pan coupé)
+  top.lineTo(36.95, 77.96);
+  top.absarc(21.43, 20.00, 60, 1.3093, Math.PI / 2, false);
   top.lineTo(0, 80);
   top.lineTo(0, 0);
   part('top', 'Plan de travail', 'Plan de travail', '30 mm, sans ressaut, bureau fini à 790 mm', mTop, { off: [0, 45, 0] }, [slab(top, 3, 79, mTop)]);
