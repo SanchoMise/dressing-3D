@@ -11,6 +11,8 @@
   var CAPOT_E = 0.4;   // capot de la base : épaisseur mesurée ; ouvert, il ne dépasse pas derrière la tour
   var RETOUR = 31.5;   // profondeur du retour de mur à droite, à remesurer : la trappe s'aligne dessus
   var TRAPPE_G = 87, TRAPPE_D = 129; // bords de la trappe : 8 mm d'appui sur chaque flanc
+  var BAS_Z = 5;       // recul des meubles bas depuis le mur du fond (laisse la place du boîtier fibre)
+  var UNIT_E = 1.8;    // épaisseur des panneaux des meubles verts
   var TOUR_BAS = 12;   // dessous de la tour, au-dessus du robot (lu sur photo)
 
   var CAISSON_PAINTS = [['MDF brut', '#c8a77c'], ['Blanc cassé', '#ece8e0'], ['Vert sauge', '#9fb59f'], ['Bleu nuit', '#2f3e57'], ['Prune', '#6b3a58']];
@@ -152,22 +154,40 @@
   part('floor', 'Pièce', 'Parquet', 'Sol', new THREE.Color('#b98f5e'), { mute: true }, [floor]);
 
   part('ceil', 'Pièce', 'Plafond', 'À 250 cm', mCeil, { hidden: true }, [box(-8, 206, 250, 251, -8, 175, mCeil, true)]);
-  part('outlet', 'Pièce', 'Prise murale', '8,4 cm de haut, à 20 cm du sol, masquée par le banc', mOutlet, {}, [box(0, 2.1, 20, 28.4, 128.7, 151.3, mOutlet, true)]);
+  part('outlet', 'Pièce', 'Prise murale', '8,4 cm de haut, à 20 cm du sol, cachée dans le meuble arrondi', mOutlet, {}, [box(0, 2.1, 20, 28.4, 128.7, 151.3, mOutlet, true)]);
 
-  // meubles existants
-  part('u1', 'Meubles existants', 'Meuble 1', 'L60 × P20 × H38', mUnit, {}, [box(1, 21, 0, 38, 20, 80, mUnit)]);
-  part('u3', 'Meubles existants', 'Meuble empilé (3e)', 'L60 × P20 × H38, posé sur le meuble 1, à fixer au mur', mUnit, { off: [0, 30, 0] }, [box(1, 21, 38, 76, 20, 80, mUnit)]);
-  part('u2', 'Meubles existants', 'Meuble 2', 'L60 × P20 × H38', mUnit, {}, [box(1, 21, 0, 38, 80, 140, mUnit)]);
-  var corner = mesh(new THREE.CylinderGeometry(20, 20, 38, 36, 1, false, 0, Math.PI / 2), mUnit, true);
-  corner.position.set(1, 19, 140);
-  part('corner', 'Meubles existants', 'Coin arrondi', 'Sur mesure, quart de disque R20, H38', mUnit, {}, [corner]);
+  // meubles existants : caissons ouverts devant (côté pièce), 60 × 20 × 38
+  function openUnit(y, z) {
+    var e = UNIT_E;
+    return [
+      box(1, 21, y, y + e, z, z + 60, mUnit), box(1, 21, y + 38 - e, y + 38, z, z + 60, mUnit),
+      box(1, 21, y + e, y + 38 - e, z, z + e, mUnit), box(1, 21, y + e, y + 38 - e, z + 60 - e, z + 60, mUnit),
+      box(1, 1.5, y + e, y + 38 - e, z + e, z + 60 - e, mUnit, true)
+    ];
+  }
+  var CACHE_Z = BAS_Z + 120; // fin des meubles bas, début du meuble cache-prise
+  part('u1', 'Meubles existants', 'Meuble 1', 'L60 × P20 × H38, ouvert devant, reculé de 15 cm vers le mur du fond', mUnit, {}, openUnit(0, BAS_Z));
+  part('u3', 'Meubles existants', 'Meuble empilé (3e)', 'L60 × P20 × H38, ouvert devant, à cheval sur les deux meubles bas, à fixer au mur', mUnit, { off: [0, 30, 0] }, openUnit(38, 20));
+  part('u2', 'Meubles existants', 'Meuble 2', 'L60 × P20 × H38, ouvert devant, s\'arrête avant la prise', mUnit, {}, openUnit(0, BAS_Z + 60));
+  // coque creuse, ouverte côté mur : joue, façade plate, puis quart de cercle R20
+  var shell = new THREE.Shape();
+  shell.moveTo(1, CACHE_Z);
+  shell.lineTo(21, CACHE_Z);
+  shell.lineTo(21, 140);
+  shell.absarc(1, 140, 20, 0, Math.PI / 2, false);
+  shell.lineTo(1, 160 - UNIT_E);
+  shell.absarc(1, 140, 20 - UNIT_E, Math.PI / 2, 0, true);
+  shell.lineTo(21 - UNIT_E, CACHE_Z + UNIT_E);
+  shell.lineTo(1, CACHE_Z + UNIT_E);
+  shell.lineTo(1, CACHE_Z);
+  part('corner', 'Meubles existants', 'Meuble cache-prise', 'Sur mesure, fermé : partie plate 15 cm + arrondi R20, H38, la prise est à l\'intérieur', mUnit, { off: [35, 0, 0] }, [slab(shell, 38, 38, mUnit)]);
   var bench = new THREE.Shape();
   bench.moveTo(1, 80);
   bench.lineTo(21, 80);
   bench.lineTo(21, 140);
   bench.absarc(1, 140, 20, 0, Math.PI / 2, false);
   bench.lineTo(1, 80);
-  part('bench', 'Meubles existants', 'Planche du banc', 'Sur le meuble 2 et le coin arrondi (épaisseur 3 cm, estimée)', mTop, { off: [0, 25, 0] }, [slab(bench, BANC_H, 38 + BANC_H, mTop)]);
+  part('bench', 'Meubles existants', 'Planche du banc', 'Sur le meuble 2 et le meuble cache-prise (épaisseur 3 cm, estimée)', mTop, { off: [0, 25, 0] }, [slab(bench, BANC_H, 38 + BANC_H, mTop)]);
 
   // caisson : MDF 18 mm, sans fond, flancs entaillés de 100 × 10 mm à l'arrière pour la plinthe
   part('flL', 'Caisson', 'Flanc gauche', '760 × 505, MDF 18, réservation plinthe 100 × 10', mCaisson, { off: [-28, 0, 0] }, [

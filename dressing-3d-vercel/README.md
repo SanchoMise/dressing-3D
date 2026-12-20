@@ -12,7 +12,8 @@ bois massif). Modèle construit d'après `Dressing_portes_plans_et_debit.pdf`
 ## Bureau (`/bureau`)
 
 Bureau en renfoncement, avec un caisson qui cache la base d'un robot Dreame L40s
-Pro Ultra. La référence pour les cotes est `Plan bureau caisson robot v5.pdf`.
+Pro Ultra. Plan de départ : `Plan bureau caisson robot v5.pdf`.
+Plan à jour pour le menuisier, sans base ni robot : `Plan bureau caisson v6.pdf`.
 
 Site statique : aucune étape de build.
 
@@ -64,9 +65,14 @@ Site statique : aucune étape de build.
   fixe de 20 mm vissée sur le flanc droit, qui couvre le jour de 10 mm dû à la
   plinthe. Relevée à 92°, la trappe ne tient pas seule : prévoir un compas.
 - **Hypothèses** : retour de mur (31,5 cm), platine de la base (1 cm), planche
-  du banc (3 cm) et dessous de la tour (12 cm), à corriger en tête de
+  du banc (3 cm), panneaux des meubles verts (1,8 cm) et dessous de la tour
+  (12 cm), à corriger en tête de
   `bureau/app.js`. La hauteur du capot ouvert est estimée sur photo. Le boîtier
   fibre n'est pas modélisé, sa hauteur étant inconnue.
+
+- **Meubles verts** : les deux meubles bas sont à 5 cm du mur du fond et
+  s'arrêtent avant la prise, cachée dans le meuble fermé (15 cm plats +
+  arrondi R20). Le meuble du dessus n'a pas bougé, il est à cheval.
 
 ## Ce qui reste ouvert
 
