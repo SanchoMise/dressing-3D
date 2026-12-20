@@ -20,7 +20,7 @@
   // ---------- hypothèses ----------
   var E = 1.8;           // panneaux de 18 mm
   var BODY_D = DEPTH - E; // caisson sans les portes en applique
-  var HOLE_R = 1.5;      // perçage Ø30 pour le tuyau
+  var SLOT_W = 4.5, SLOT_D = 17.5; // encoche du tuyau : 45 mm depuis le mur gauche, 175 mm depuis le fond (jeu 5 mm)
   var MONT_Z = 17.5;     // le montant gauche démarre 5 mm devant le tuyau
   var SHELF_D = 27;      // étagères en retrait de 12 mm sur la façade
   var SHELVES = [23.4, 48.6, 73.8]; // dessous des étagères, depuis le dessous du meuble (plan)
@@ -109,22 +109,24 @@
     m.position.set(x, (y0 + y1) / 2, z);
     return m;
   }
-  // pleine largeur sur « d » de profondeur, moins l'angle arrondi ; option : perçage du tuyau
-  function notched(d, hole) {
+  // pleine largeur sur « d » de profondeur, moins l'angle arrondi ; option « pipe » :
+  // l'encoche se prolonge vers l'avant autour du tuyau, pour enfiler le panneau par devant
+  function notched(d, pipe) {
     var s = new THREE.Shape();
     s.moveTo(G, 0);
     s.lineTo(W, 0);
     s.lineTo(W, d);
     s.lineTo(0, d);
-    s.lineTo(0, G);
+    if (pipe) {
+      s.lineTo(0, SLOT_D);
+      s.lineTo(SLOT_W, SLOT_D);
+      s.lineTo(SLOT_W, G);
+    } else {
+      s.lineTo(0, G);
+    }
     s.lineTo(G - G_R, G);
     s.absarc(G - G_R, G - G_R, G_R, Math.PI / 2, 0, true);
     s.lineTo(G, 0);
-    if (hole) {
-      var h = new THREE.Path();
-      h.absarc(PIPE.x, PIPE.z, HOLE_R, 0, Math.PI * 2, false);
-      s.holes.push(h);
-    }
     return s;
   }
 
@@ -223,10 +225,10 @@
 
   // meuble : caisson sans fond, 18 mm
   var ROWS = SHELVES.map(function (b) { return M_Y + b; });
-  part('mTop', 'Meuble', 'Dessus', '855 × 282 × 18, contre le plafond, découpé autour de l\'angle arrondi (130 × 130, R62), percé Ø 30 pour le tuyau', mMeuble, { off: [0, 25, 0] }, [
+  part('mTop', 'Meuble', 'Dessus', '855 × 282 × 18, contre le plafond, encoche autour de l\'angle arrondi (130 × 130, R62) et du tuyau (45 × 175), s\'enfile par devant', mMeuble, { off: [0, 25, 0] }, [
     slab(notched(BODY_D, true), E, CEIL, mMeuble)
   ]);
-  part('mBottom', 'Meuble', 'Dessous', '855 × 282 × 18, à 1 510 mm du sol, même découpe et même perçage que le dessus', mMeuble, { off: [0, -25, 0] }, [
+  part('mBottom', 'Meuble', 'Dessous', '855 × 282 × 18, à 1 510 mm du sol, même encoche que le dessus', mMeuble, { off: [0, -25, 0] }, [
     slab(notched(BODY_D, true), E, M_Y + E, mMeuble)
   ]);
   part('mRight', 'Meuble', 'Côté droit', '954 × 282 × 18, contre le mur droit, entre le dessus et le dessous', mMeuble, { off: [25, 0, 0] }, [
