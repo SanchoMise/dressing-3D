@@ -1,12 +1,12 @@
 # Génère le plan menuisier du meuble WC : HTML + SVG en mm, à imprimer en A3 paysage avec Chrome.
 #   python3 outils/plan_wc.py /tmp/plan.html
 #   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
-#       --print-to-pdf="Plan Meuble WC menuisier v2.pdf" file:///tmp/plan.html
+#       --print-to-pdf="Plan Meuble WC menuisier v3.pdf" file:///tmp/plan.html
 import sys
 
 OUT = sys.argv[1]
-VERSION, DATE = 'v2', '21/12/2026'
-CHANGES = 'remplace le v1 : deux étagères au lieu de trois'
+VERSION, DATE = 'v3', '21/12/2026'
+CHANGES = 'remplace le v2 : profondeur intérieure 320 (au lieu de 282)'
 TITLE = 'Meuble WC au-dessus du coffrage'
 
 # ---- cotes (mm) ----
@@ -14,8 +14,8 @@ W, CEIL, H = 855, 2500, 990
 MY = CEIL - H          # 1510
 COF_H, COF_D = 1210, 216
 E = 18
-BODY = 282
-DEPTH = 300
+BODY = 320            # profondeur intérieure, portes non comprises
+DEPTH = BODY + E      # 338 hors tout
 G, GR = 130, 62
 PX, PZ, PR = 27.5, 157.5, 12.5
 SLOT_W, SLOT_D = 45, 175
@@ -165,7 +165,8 @@ title(lx, 34, 'Résumé')
 para(lx, 41, [
     'Meuble suspendu au-dessus du coffrage',
     'des toilettes, du plafond à 1510 du sol.',
-    '855 × 300 × 990 hors tout, portes comprises.',
+    '855 × 338 × 990 hors tout, portes comprises',
+    '(320 à l’intérieur).',
     'Panneaux 18 mm, sans fond (voulu : le',
     'meuble est contre le mur du fond).',
     'Deux portes en applique, à pousser,',
@@ -173,7 +174,7 @@ para(lx, 41, [
     'égales de 306.',
     '',
     'Le côté gauche n’est pas plein : un',
-    'montant de 107 (E) porte la porte gauche,',
+    'montant de 145 (E) porte la porte gauche,',
     'devant le tuyau. Entre le mur gauche et la',
     'séparation (D), la zone de 130 reste vide :',
     'l’angle arrondi et le tuyau y passent.',
@@ -202,7 +203,7 @@ X = lambda x: ox + x * s
 Z = lambda z: oz + z * s
 title(15, 34, 'C. Vue de dessus, coupe au-dessus du dessous — 1:5')
 rect(X(-100), Z(-60), (W + 200) * s, 60 * s, 'wall')
-rect(X(-100), Z(0), 100 * s, 360 * s, 'wall'); rect(X(W), Z(0), 100 * s, 360 * s, 'wall')
+rect(X(-100), Z(0), 100 * s, 400 * s, 'wall'); rect(X(W), Z(0), 100 * s, 400 * s, 'wall')
 path(f'M{f(X(0))} {f(Z(0))} L{f(X(G))} {f(Z(0))} L{f(X(G))} {f(Z(G-GR))} '
      f'A{f(GR*s)} {f(GR*s)} 0 0 1 {f(X(G-GR))} {f(Z(G))} L{f(X(0))} {f(Z(G))} Z', 'gaine')
 circle(X(PX), Z(PZ), PR * s, 'pipe')
@@ -215,9 +216,9 @@ path(panel_path(X, Z, BODY), 'panel')
 rect(X(G), Z(0), E * s, BODY * s, 'cut'); rect(X(W - E), Z(0), E * s, BODY * s, 'cut'); rect(X(0), Z(SLOT_D), E * s, (BODY - SLOT_D) * s, 'cut')
 # nu du coffrage, sous le meuble
 line(X(G), Z(COF_D), X(W), Z(COF_D), 'axis'); line(X(0), Z(COF_D), X(SLOT_W) - 1, Z(COF_D), 'axis')
-text(X(560), Z(COF_D) + 3.2, 'nu du coffrage (dessous), à 216 du fond : le meuble avance de 84', 2.3, 'middle', 'note')
+text(X(560), Z(COF_D) + 3.2, 'nu du coffrage (dessous), à 216 du fond : le meuble avance de 122', 2.3, 'middle', 'note')
 text(X(G + E / 2), Z(250), 'D', 2.2, 'middle', 'rep'); text(X(W - E / 2), Z(250), 'C', 2.2, 'middle', 'rep'); text(X(E / 2), Z(250), 'E', 2.2, 'middle', 'rep')
-text(X(500), Z(140), 'B — dessous (étagères F au-dessus, en retrait de 12 sur la façade) — pas de fond', 2.5, 'middle', 'note')
+text(X(500), Z(140), 'B — dessous (étagères F au-dessus, en retrait de 2 sur la façade) — pas de fond', 2.5, 'middle', 'note')
 rect(X(2), Z(BODY), DOOR_W * s, E * s, 'cut'); rect(X(W - 2 - DOOR_W), Z(BODY), DOOR_W * s, E * s, 'cut')
 text(X(2 + DOOR_W / 2), Z(BODY) + 2.6, 'G — porte gauche', 2.2, 'middle')
 text(X(W - 2 - DOOR_W / 2), Z(BODY) + 2.6, 'G — porte droite', 2.2, 'middle')
@@ -225,12 +226,12 @@ text(X(W / 2), Z(DEPTH) + 9, 'portes à charnières côté murs, ouverture 90° 
 text(X(W / 2), Z(DEPTH) + 12.6, '(voir point 1 page 3 : jeu des charnières contre le mur)', 2.4, 'middle', 'note')
 dimH(X(0), X(W), Z(-60) - 5, '855', ref=Z(-60))
 dimH(X(0), X(G), Z(-60) - 11, '130', ref=Z(0))
-dimV(Z(0), Z(BODY), X(W + 100) + 7, '282', ref=X(W))
+dimV(Z(0), Z(BODY), X(W + 100) + 7, '320', ref=X(W))
 dimV(Z(BODY), Z(DEPTH), X(W + 100) + 7, '18', ref=X(W))
-dimV(Z(0), Z(DEPTH), X(W + 100) + 15, '300', ref=X(W))
+dimV(Z(0), Z(DEPTH), X(W + 100) + 15, '338', ref=X(W))
 dimV(Z(0), Z(COF_D), X(W + 100) + 23, '216', ref=X(W))
 dimV(Z(0), Z(SLOT_D), X(-100) - 7, '175', ref=X(0))
-dimV(Z(SLOT_D), Z(BODY), X(-100) - 7, '107', ref=X(0))
+dimV(Z(SLOT_D), Z(BODY), X(-100) - 7, '145', ref=X(0))
 dimV(Z(0), Z(G), X(-100) - 15, '130', ref=X(0))
 line(X(PX) - 1.5, Z(PZ) + 1.5, X(-100) - 3, Z(330), 'lead')
 text(X(-100) - 3, Z(330) + 3.4, 'tuyau Ø 25, axe à 27,5 du mur gauche', 2.3, 'end')
@@ -248,14 +249,14 @@ text(X2(W - 30), Z2(0) - 2, 'chant arrière, contre le mur du fond', 2.3, 'end',
 text(X2(500), Z2(BODY) + 4, 'chant avant (plaqué)', 2.3, 'middle', 'note')
 for (x0, x1, z0, z1) in ((G, G + E, 0, BODY), (W - E, W, 0, BODY), (0, E, SLOT_D, BODY)):
     rect(X2(x0), Z2(z0), (x1 - x0) * s, (z1 - z0) * s, 'hidr')
-text(X2(G + E + 3), Z2(BODY / 2) + 1, 'séparation D', 2.2, 'start', 'note')
-text(X2(W - E - 3), Z2(BODY / 2) + 1, 'côté C', 2.2, 'end', 'note')
+text(X2(G + E + 3), Z2(BODY * 0.75) + 1, 'séparation D', 2.2, 'start', 'note')
+text(X2(W - E - 3), Z2(BODY * 0.75) + 1, 'côté C', 2.2, 'end', 'note')
 text(X2(E + 3), Z2(BODY - 20) + 1, 'montant E', 2.2, 'start', 'note')
 dimH(X2(0), X2(W), Z2(BODY) + 12, '855', ref=Z2(BODY), below=True)
 dimH(X2(0), X2(SLOT_W), Z2(BODY) + 6, '45', ref=Z2(BODY), below=True)
 dimH(X2(0), X2(G - GR), Z2(0) - 5, '68', ref=Z2(G))
 dimH(X2(0), X2(G), Z2(0) - 11, '130', ref=Z2(0))
-dimV(Z2(0), Z2(BODY), X2(W) + 8, '282', ref=X2(W))
+dimV(Z2(0), Z2(BODY), X2(W) + 8, '320', ref=X2(W))
 dimV(Z2(0), Z2(G - GR), X2(-30) - 6, '68', ref=X2(G - GR))
 dimV(Z2(0), Z2(G), X2(-30) - 13, '130', ref=X2(0))
 dimV(Z2(0), Z2(SLOT_D), X2(-30) - 20, '175', ref=X2(0))
@@ -279,12 +280,12 @@ title(15, 34, 'Tableau de découpe — panneaux 18 mm (finition au choix, blanc 
 cols = [15, 27, 75, 89, 119, 149, 165, 225]
 heads = ['Rep.', 'Pièce', 'Qté', 'Longueur', 'Largeur', 'Ép.', 'Chants', 'Usinage, remarques']
 rows = [
-    ('A', 'Dessus', '1', '855', '282', '18', 'avant', 'encoche détail D ; contre le plafond'),
-    ('B', 'Dessous', '1', '855', '282', '18', 'avant', 'encoche détail D ; à 1510 du sol, visible par dessous'),
-    ('C', 'Côté droit', '1', '954', '282', '18', 'avant', 'contre le mur droit ; perçages taquets Ø 5 (face intérieure)'),
-    ('D', 'Séparation', '1', '954', '282', '18', 'avant', 'à 130 du mur gauche ; perçages taquets côté étagères'),
-    ('E', 'Montant gauche', '1', '954', '107', '18', 'avant', 'contre le mur gauche, de 175 à 282 depuis le fond ; 3 embases de charnières'),
-    ('F', 'Étagères', '2', '689', '270', '18', 'avant', 'sur taquets (4 par étagère) ; en retrait de 12 sur la façade ; 3 cases de 306'),
+    ('A', 'Dessus', '1', '855', '320', '18', 'avant', 'encoche détail D ; contre le plafond'),
+    ('B', 'Dessous', '1', '855', '320', '18', 'avant', 'encoche détail D ; à 1510 du sol, visible par dessous'),
+    ('C', 'Côté droit', '1', '954', '320', '18', 'avant', 'contre le mur droit ; perçages taquets Ø 5 (face intérieure)'),
+    ('D', 'Séparation', '1', '954', '320', '18', 'avant', 'à 130 du mur gauche ; perçages taquets côté étagères'),
+    ('E', 'Montant gauche', '1', '954', '145', '18', 'avant', 'contre le mur gauche, de 175 à 320 depuis le fond ; 3 embases de charnières'),
+    ('F', 'Étagères', '2', '689', '318', '18', 'avant', 'sur taquets (4 par étagère) ; en retrait de 2 sur la façade ; 3 cases de 306'),
     ('G', 'Portes', '2', '985', '424,5', '18', '4 chants', '3 cuvettes Ø 35 par porte, côté mur ; à pousser'),
 ]
 y0 = 42
@@ -298,7 +299,7 @@ for i, r in enumerate(rows):
 line(15, y0 + 7 * 8 - 4.8, 405, y0 + 7 * 8 - 4.8, 'grid')
 text(15, y0 + 7 * 8 + 1.5, 'Longueur × largeur finies, chants compris. C, D et E se placent entre A et B (990 − 2 × 18 = 954). '
      'F : 855 − 130 − 2 × 18 = 689. G : 990 − 3 (jeu au plafond) − 2 (jeu en bas) = 985.', 2.5, 'start', 'note')
-text(15, y0 + 7 * 8 + 6, 'Surface ≈ 2,3 m² (tient dans un panneau 2800 × 2070). Chant ≈ 11,6 m. Pas de fond, voulu : le mur du fond reste visible dans le meuble.', 2.5, 'start', 'note')
+text(15, y0 + 7 * 8 + 6, 'Surface ≈ 2,6 m² (tient dans un panneau 2800 × 2070). Chant ≈ 11,6 m. Pas de fond, voulu : le mur du fond reste visible dans le meuble.', 2.5, 'start', 'note')
 
 title(15, 122, 'Quincaillerie')
 para(15, 129, [

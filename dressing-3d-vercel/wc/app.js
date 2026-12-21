@@ -11,7 +11,7 @@
   var CEIL = 250;        // plafond
   var M_H = 99;          // hauteur du meuble
   var M_Y = CEIL - M_H;  // dessous du meuble : 151
-  var DEPTH = 30;        // profondeur hors tout, portes comprises
+  var BODY_D = 32;       // profondeur intérieure du caisson, portes non comprises
   var COF_H = 121;       // dessus du coffrage (2,50 m − 1,29 m du plan)
   var COF_D = 21.6;      // profondeur du coffrage
   var G = 13;            // angle arrondi : 130 × 130 mm depuis le mur gauche et le mur du fond
@@ -19,10 +19,10 @@
   var PIPE = { x: 2.75, z: 15.75, r: 1.25 }; // tuyau Ø25
   // ---------- hypothèses ----------
   var E = 1.8;           // panneaux de 18 mm
-  var BODY_D = DEPTH - E; // caisson sans les portes en applique
+  var DEPTH = BODY_D + E; // hors tout avec les portes en applique : 33,8
   var SLOT_W = 4.5, SLOT_D = 17.5; // encoche du tuyau : 45 mm depuis le mur gauche, 175 mm depuis le fond (jeu 5 mm)
   var MONT_Z = 17.5;     // le montant gauche démarre 5 mm devant le tuyau
-  var SHELF_D = 27;      // étagères en retrait de 12 mm sur la façade
+  var SHELF_D = 31.8;    // étagères en retrait de 2 mm sur la façade
   var SHELVES = [32.4, 64.8]; // dessous des étagères, depuis le dessous du meuble : 3 cases égales de 306 mm
   var ROOM_D = 110;      // profondeur de l'alcôve, pour le décor
 
@@ -225,22 +225,22 @@
 
   // meuble : caisson sans fond, 18 mm
   var ROWS = SHELVES.map(function (b) { return M_Y + b; });
-  part('mTop', 'Meuble', 'Dessus', '855 × 282 × 18, contre le plafond, encoche autour de l\'angle arrondi (130 × 130, R62) et du tuyau (45 × 175), s\'enfile par devant', mMeuble, { off: [0, 25, 0] }, [
+  part('mTop', 'Meuble', 'Dessus', '855 × 320 × 18, contre le plafond, encoche autour de l\'angle arrondi (130 × 130, R62) et du tuyau (45 × 175), s\'enfile par devant', mMeuble, { off: [0, 25, 0] }, [
     slab(notched(BODY_D, true), E, CEIL, mMeuble)
   ]);
-  part('mBottom', 'Meuble', 'Dessous', '855 × 282 × 18, à 1 510 mm du sol, même encoche que le dessus', mMeuble, { off: [0, -25, 0] }, [
+  part('mBottom', 'Meuble', 'Dessous', '855 × 320 × 18, à 1 510 mm du sol, même encoche que le dessus', mMeuble, { off: [0, -25, 0] }, [
     slab(notched(BODY_D, true), E, M_Y + E, mMeuble)
   ]);
-  part('mRight', 'Meuble', 'Côté droit', '954 × 282 × 18, contre le mur droit, entre le dessus et le dessous', mMeuble, { off: [25, 0, 0] }, [
+  part('mRight', 'Meuble', 'Côté droit', '954 × 320 × 18, contre le mur droit, entre le dessus et le dessous', mMeuble, { off: [25, 0, 0] }, [
     box(W - E, W, M_Y + E, CEIL - E, 0, BODY_D, mMeuble)
   ]);
-  part('mSep', 'Meuble', 'Séparation', '954 × 282 × 18, à 130 mm du mur gauche, contre l\'angle arrondi : porte les étagères', mMeuble, { off: [0, 0, 20] }, [
+  part('mSep', 'Meuble', 'Séparation', '954 × 320 × 18, à 130 mm du mur gauche, contre l\'angle arrondi : porte les étagères', mMeuble, { off: [0, 0, 20] }, [
     box(G, G + E, M_Y + E, CEIL - E, 0, BODY_D, mMeuble)
   ]);
-  part('mPost', 'Meuble', 'Montant gauche', '954 × 107 × 18, contre le mur gauche, devant le tuyau : porte les charnières de la porte gauche', mMeuble, { off: [-12, 0, 20] }, [
+  part('mPost', 'Meuble', 'Montant gauche', '954 × 145 × 18, contre le mur gauche, devant le tuyau : porte les charnières de la porte gauche', mMeuble, { off: [-12, 0, 20] }, [
     box(0, E, M_Y + E, CEIL - E, MONT_Z, BODY_D, mMeuble)
   ]);
-  part('mShelves', 'Meuble', 'Étagères', '2 × 689 × 270 × 18, entre la séparation et le côté droit ; 3 cases égales de 306 mm', mMeuble, { off: [0, 0, 35] },
+  part('mShelves', 'Meuble', 'Étagères', '2 × 689 × 318 × 18, entre la séparation et le côté droit ; 3 cases égales de 306 mm', mMeuble, { off: [0, 0, 35] },
     ROWS.map(function (y) { return box(G + E, W - E, y, y + E, 0, SHELF_D, mMeuble); }));
 
   // portes en applique, jeu de 2 mm au milieu et sur les côtés, 3 mm sous le plafond

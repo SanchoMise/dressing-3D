@@ -25,11 +25,11 @@ Site statique : aucune étape de build.
 ## WC (`/wc`)
 
 Meuble suspendu au-dessus du coffrage des toilettes, jusqu'au plafond
-(85,5 × 30 × 99 cm, dessous à 1,51 m), découpé autour de l'angle arrondi du
+(85,5 × 33,8 × 99 cm, 32 cm à l'intérieur, dessous à 1,51 m), découpé autour de l'angle arrondi du
 fond à gauche et du tuyau qui passe devant. Plan : `Plan Meuble WC.pdf`, à
 l'échelle 1:1 (UserUnit 10 : 1 pt = 3,5278 mm), cotes lues dans ses tracés.
-Plan pour le menuisier, avec le tableau de découpe : `Plan Meuble WC menuisier v2.pdf`
-(deux étagères, trois cases de 306 mm, sans fond). Il se régénère avec `outils/plan_wc.py`
+Plan pour le menuisier, avec le tableau de découpe : `Plan Meuble WC menuisier v3.pdf`
+(32 cm à l'intérieur, deux étagères, trois cases de 306 mm, sans fond). Il se régénère avec `outils/plan_wc.py`
 (mode d'emploi en tête du script).
 
 ## Fichiers
