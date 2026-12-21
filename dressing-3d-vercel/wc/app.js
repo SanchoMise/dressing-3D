@@ -23,7 +23,7 @@
   var SLOT_W = 4.5, SLOT_D = 17.5; // encoche du tuyau : 45 mm depuis le mur gauche, 175 mm depuis le fond (jeu 5 mm)
   var MONT_Z = 17.5;     // le montant gauche démarre 5 mm devant le tuyau
   var SHELF_D = 27;      // étagères en retrait de 12 mm sur la façade
-  var SHELVES = [23.4, 48.6, 73.8]; // dessous des étagères, depuis le dessous du meuble (plan)
+  var SHELVES = [32.4, 64.8]; // dessous des étagères, depuis le dessous du meuble : 3 cases égales de 306 mm
   var ROOM_D = 110;      // profondeur de l'alcôve, pour le décor
 
   var PAINTS = [['MDF brut', '#c8a77c'], ['Blanc cassé', '#ece8e0'], ['Vert sauge', '#9fb59f'], ['Bleu nuit', '#2f3e57'], ['Prune', '#6b3a58']];
@@ -240,7 +240,7 @@
   part('mPost', 'Meuble', 'Montant gauche', '954 × 107 × 18, contre le mur gauche, devant le tuyau : porte les charnières de la porte gauche', mMeuble, { off: [-12, 0, 20] }, [
     box(0, E, M_Y + E, CEIL - E, MONT_Z, BODY_D, mMeuble)
   ]);
-  part('mShelves', 'Meuble', 'Étagères', '3 × 689 × 270 × 18, entre la séparation et le côté droit ; cases de 216, 234, 234 et 216 mm', mMeuble, { off: [0, 0, 35] },
+  part('mShelves', 'Meuble', 'Étagères', '2 × 689 × 270 × 18, entre la séparation et le côté droit ; 3 cases égales de 306 mm', mMeuble, { off: [0, 0, 35] },
     ROWS.map(function (y) { return box(G + E, W - E, y, y + E, 0, SHELF_D, mMeuble); }));
 
   // portes en applique, jeu de 2 mm au milieu et sur les côtés, 3 mm sous le plafond
